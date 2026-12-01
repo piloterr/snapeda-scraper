@@ -16,7 +16,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 2 | SnapEDA Product API |
-| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 2 | SnapEDA Search API |
+| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 1 | SnapEDA Search API |
 
 ## Table of contents
 
@@ -206,9 +206,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## SnapEDA Search API
 
-SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination via browser rendering.
+SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination.
 
-`GET | POST https://api.piloterr.com/v2/snapeda/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/snapeda/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -216,7 +216,7 @@ SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Searc
 |---|---|---|---|
 | `query` | string | ✅ | Search keyword or full SnapEDA / SnapMagic search URL. |
 | `page` | number | — | 1-based page number override (default: read from URL or `1`). SnapEDA returns 20 results per page. |
-| `return_page_source` | boolean | — | When `true`, return the raw rendered HTML as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `return_page_source` | boolean | — | When `true`, return the raw search response as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
 
 ### Python example
 
@@ -245,15 +245,13 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type SnapedaSearch = {
   results?: {
     url?: string;
-    price?: number;
-    package?: string;
+    package?: unknown;
     part_id?: string;
-    currency?: string;
     image_url?: string;
     has_symbol?: boolean;
     description?: string;
     part_number?: string;
-    availability?: string;
+    availability?: unknown;
     manufacturer?: string;
     has_footprint?: boolean;
   }[];
@@ -299,39 +297,35 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.snapeda.com/parts/CYPD3175-24LQXQ/Cypress%20Semiconductor/view-part/",
-      "price": 0.93,
-      "package": "Custom",
-      "part_id": "2776245",
-      "currency": "USD",
+      "url": "https://www.snapeda.com/parts/CYPD3120-40LQXIT/Cypress%20Semiconductor%20Corp/view-part/",
+      "package": null,
+      "part_id": "4974573",
       "image_url": "https://snapeda.s3.amazonaws.com/pinax/images/company_logos/thumbs/Infineon-Logo.svg.png",
       "has_symbol": true,
-      "description": "ARM® Cortex®-M0 EZ-PD™ CCG3PA USB Type C Microcontroller IC FLASH (64kB) 24-UFQFN Exposed Pad",
-      "part_number": "CYPD3175-24LQXQ",
-      "availability": "In Stock",
-      "manufacturer": "Cypress Semiconductor",
+      "description": "ARM® Cortex®-M0 EZ-PD™ CCG3 USB Type C Microcontroller IC FLASH (128kB) 40-UFQFN Exposed Pad",
+      "part_number": "CYPD3120-40LQXIT",
+      "availability": null,
+      "manufacturer": "Cypress Semiconductor Corp",
       "has_footprint": true
     },
     {
-      "url": "https://www.snapeda.com/parts/PI5USB30213AXEAEX/Diodes%20Zetex/view-part/",
-      "price": 0.89,
-      "package": "Custom",
-      "part_id": "12128468",
-      "currency": "USD",
-      "image_url": "https://snapeda.s3.amazonaws.com/pinax/images/company_logos/thumbs/Zetex.jpg",
+      "url": "https://www.snapeda.com/parts/CYPD4226-40LQXIT/Cypress%20Semiconductor%20Corp/view-part/",
+      "package": null,
+      "part_id": "3228871",
+      "image_url": "https://snapeda.s3.amazonaws.com/pinax/images/company_logos/thumbs/Infineon-Logo.svg.png",
       "has_symbol": true,
-      "description": "High Speed Type-C Dual Role Port Controller USB 3.1 T/R 24-Pin X1QFN EP",
-      "part_number": "PI5USB30213AXEAEX",
-      "availability": "In Stock",
-      "manufacturer": "Diodes Zetex",
+      "description": "ARM® Cortex®-M0 EZ-PD™ CCG4 USB Type C Microcontroller IC FLASH (128kB) 40-UFQFN Exposed Pad",
+      "part_number": "CYPD4226-40LQXIT",
+      "availability": null,
+      "manufacturer": "Cypress Semiconductor Corp",
       "has_footprint": true
     }
   ],
   "pagination": {
     "page": 1,
     "per_page": 20,
-    "total_pages": 218,
-    "total_results": 4349
+    "total_pages": 226,
+    "total_results": 4505
   }
 }
 ```
@@ -342,15 +336,13 @@ Example response from the API reference, abridged — real values depend on the 
 |---|---|---|
 | `results[]` | object[] |  |
 | `results[].url` | string |  |
-| `results[].price` | number |  |
-| `results[].package` | string |  |
+| `results[].package` | object |  |
 | `results[].part_id` | string |  |
-| `results[].currency` | string |  |
 | `results[].image_url` | string |  |
 | `results[].has_symbol` | boolean |  |
 | `results[].description` | string |  |
 | `results[].part_number` | string |  |
-| `results[].availability` | string |  |
+| `results[].availability` | object |  |
 | `results[].manufacturer` | string |  |
 | `results[].has_footprint` | boolean |  |
 | `pagination` | object |  |
@@ -401,11 +393,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/snapeda/product` **2**, `/v2/snapeda/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/snapeda/product` **2**, `/v2/snapeda/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the SnapEDA API return?
 
-Each endpoint returns structured JSON: **SnapEDA Product** — `url`, `rohs`, `formats`, `part_id`, `pricing[]`, `pricing[].price`; **SnapEDA Search** — `results[]`, `results[].url`, `results[].price`, `results[].package`, `results[].part_id`, `results[].currency`.
+Each endpoint returns structured JSON: **SnapEDA Product** — `url`, `rohs`, `formats`, `part_id`, `pricing[]`, `pricing[].price`; **SnapEDA Search** — `results[]`, `results[].url`, `results[].package`, `results[].part_id`, `results[].image_url`, `results[].has_symbol`.
 
 ### How do I paginate SnapEDA results?
 
@@ -440,9 +432,9 @@ Use Piloterr from your own language with a typed client:
 - [Jobs Scraper API](https://github.com/piloterr/jobs-scraper)
 - [About You Scraper API](https://github.com/piloterr/aboutyou-scraper)
 - [Action Scraper API](https://github.com/piloterr/action-scraper)
+- [Adidas Scraper API](https://github.com/piloterr/adidas-scraper)
+- [Aeromotors Scraper API](https://github.com/piloterr/aeromotors-scraper)
 - [Aldi Scraper API](https://github.com/piloterr/aldi-scraper)
-- [Alibaba Scraper API](https://github.com/piloterr/alibaba-scraper)
-- [AliExpress Scraper API](https://github.com/piloterr/aliexpress-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
