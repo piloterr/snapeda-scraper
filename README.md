@@ -336,13 +336,13 @@ Example response from the API reference, abridged — real values depend on the 
 |---|---|---|
 | `results[]` | object[] |  |
 | `results[].url` | string |  |
-| `results[].package` | object |  |
+| `results[].package` | null |  |
 | `results[].part_id` | string |  |
 | `results[].image_url` | string |  |
 | `results[].has_symbol` | boolean |  |
 | `results[].description` | string |  |
 | `results[].part_number` | string |  |
-| `results[].availability` | object |  |
+| `results[].availability` | null |  |
 | `results[].manufacturer` | string |  |
 | `results[].has_footprint` | boolean |  |
 | `pagination` | object |  |
