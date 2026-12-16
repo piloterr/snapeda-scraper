@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 2 | SnapEDA Product API |
-| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 1 | SnapEDA Search API |
+| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 200 | SnapEDA Product API |
+| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 100 | SnapEDA Search API |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 SnapEDA Product API: fetch full part page data from a SnapEDA URL or MPN/manufacturer slug. Returns CAD models, datasheet, RoHS, distributor pricing and availability via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/snapeda/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/snapeda/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -208,7 +208,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination.
 
-`GET | POST https://api.piloterr.com/v2/snapeda/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/snapeda/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -393,7 +393,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/snapeda/product` **2**, `/v2/snapeda/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/snapeda/product` **200**, `/v2/snapeda/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the SnapEDA API return?
 
