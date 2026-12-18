@@ -8,14 +8,14 @@
 
 The **Piloterr SnapEDA Scraper API** lets you extract public data from SnapEDA as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **SnapEDA Product API** — SnapEDA Product API: fetch full part page data from a SnapEDA URL or MPN/manufacturer slug.
+- **SnapEDA Product API** — SnapEDA product API: full part data by part URL or MPN and manufacturer, with CAD models, datasheet, RoHS status, export formats and distributor pricing.
 - **SnapEDA Search API** — SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA).
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 200 | SnapEDA Product API |
+| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 200 | SnapEDA product API |
 | [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 100 | SnapEDA Search API |
 
 ## Table of contents
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## SnapEDA Product API
 
-SnapEDA Product API: fetch full part page data from a SnapEDA URL or MPN/manufacturer slug. Returns CAD models, datasheet, RoHS, distributor pricing and availability via browser rendering.
+SnapEDA product API: full part data by part URL or MPN and manufacturer, with CAD models, datasheet, RoHS status, export formats and distributor pricing.
 
 `GET | POST https://api.piloterr.com/v2/snapeda/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
