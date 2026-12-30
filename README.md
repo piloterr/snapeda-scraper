@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="SnapEDA Scraper API by Piloterr – scrape SnapEDA data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=snapeda-scraper"><img src="images/banner.png" alt="SnapEDA Scraper API by Piloterr – scrape SnapEDA data as JSON" width="100%"></a>
 </p>
 
 # SnapEDA Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr SnapEDA Scraper API** lets you extract public data from SnapEDA as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **SnapEDA Product API** — SnapEDA product API: full part data by part URL or MPN and manufacturer, with CAD models, datasheet, RoHS status, export formats and distributor pricing.
-- **SnapEDA Search API** — SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA).
+- **SnapEDA Product API** — Read a SnapEDA (SnapMagic) part page by URL or part number and maker: CAD models, datasheet, RoHS, formats and distributors.
+- **SnapEDA Search API** — Search electronic parts on SnapMagic Search (ex-SnapEDA) by keyword or URL: MPN, maker, CAD symbol and footprint flags, pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 200 | SnapEDA product API |
-| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 100 | SnapEDA Search API |
+| [SnapEDA Product API](#snapeda-product-api) | `/v2/snapeda/product` | 200 | Read a SnapEDA (SnapMagic) part page by URL or part number and maker |
+| [SnapEDA Search API](#snapeda-search-api) | `/v2/snapeda/search` | 100 | Search electronic parts on SnapMagic Search (ex-SnapEDA) by keyword or URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## SnapEDA Product API
 
-SnapEDA product API: full part data by part URL or MPN and manufacturer, with CAD models, datasheet, RoHS status, export formats and distributor pricing.
+Read a SnapEDA (SnapMagic) part page by URL or part number and maker: CAD models, datasheet, RoHS, formats and distributors.
 
 `GET | POST https://api.piloterr.com/v2/snapeda/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ SnapEDA product API: full part data by part URL or MPN and manufacturer, with CA
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | SnapEDA part page URL or `MPN/manufacturer` slug. |
-| `return_page_source` | boolean | — | When `true`, return the raw rendered HTML as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | A part page URL of snapeda.com or snapmagic.com, or the part number and the manufacturer separated by one slash. |
+| `return_page_source` | boolean | — | When true, the answer holds the rendered HTML of the part page in result instead of the parsed fields. Default false. |
 
 ### Python example
 
@@ -106,6 +106,7 @@ type SnapedaProduct = {
   availability?: string;
   manufacturer?: string;
   datasheet_url?: string;
+  specs?: Record<string, unknown>;
 };
 
 const params = new URLSearchParams({
@@ -182,31 +183,32 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `rohs` | boolean |  |
-| `formats` | string[] |  |
-| `part_id` | string |  |
-| `pricing[]` | object[] |  |
+| `url` | string | URL of the part page. |
+| `rohs` | boolean | RoHS compliance, when stated. |
+| `formats` | string[] | CAD export formats, when listed. |
+| `part_id` | string | Part identifier, when the page gives one. |
+| `pricing[]` | object[] | Distributor rows, when listed: supplier, quantity and price, the price text as shown. |
 | `pricing[].price` | string |  |
 | `pricing[].currency` | string |  |
 | `pricing[].quantity` | integer |  |
 | `pricing[].supplier` | string |  |
 | `pricing[].price_value` | integer |  |
-| `in_stock` | boolean |  |
-| `image_url` | string |  |
-| `cad_models` | object |  |
+| `in_stock` | boolean | Whether the page says in stock. |
+| `image_url` | string | Part image, or null. |
+| `cad_models` | object | symbol, footprint and model_3d flags. |
 | `cad_models.symbol` | boolean |  |
 | `cad_models.model_3d` | boolean |  |
 | `cad_models.footprint` | boolean |  |
-| `description` | string |  |
-| `part_number` | string |  |
-| `availability` | string |  |
-| `manufacturer` | string |  |
-| `datasheet_url` | string |  |
+| `description` | string | Short description, or null. |
+| `part_number` | string | Manufacturer part number. |
+| `availability` | string | Availability label, or null. |
+| `manufacturer` | string | Manufacturer name. |
+| `datasheet_url` | string | Datasheet link, or null. |
+| `specs` | object | Other rows of the specification table, when present. |
 
 ## SnapEDA Search API
 
-SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Search (ex-SnapEDA). Returns MPN, manufacturer, pricing, CAD availability and pagination.
+Search electronic parts on SnapMagic Search (ex-SnapEDA) by keyword or URL: MPN, maker, CAD symbol and footprint flags, pagination.
 
 `GET | POST https://api.piloterr.com/v2/snapeda/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -214,9 +216,9 @@ SnapEDA Search API: search electronic parts by keyword or URL on SnapMagic Searc
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or full SnapEDA / SnapMagic search URL. |
-| `page` | number | — | 1-based page number override (default: read from URL or `1`). SnapEDA returns 20 results per page. |
-| `return_page_source` | boolean | — | When `true`, return the raw search response as `{"result": "..."}` instead of structured JSON. Defaults to `false`. |
+| `query` | string | ✅ | Search keyword, or a search URL from snapeda.com or snapmagic.com. |
+| `page` | number | — | Results page, starting at 1. A value of 2 or more replaces the page in a search URL. |
+| `return_page_source` | boolean | — | Return the raw search response of the site in a result field instead of the parsed JSON. Defaults to false. |
 
 ### Python example
 
@@ -334,7 +336,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | One entry per part: part_number, manufacturer, part_id, url, image_url, description, package, availability, has_symbol, has_footprint; price and currency when t |
 | `results[].url` | string |  |
 | `results[].package` | null |  |
 | `results[].part_id` | string |  |
@@ -345,7 +347,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].availability` | null |  |
 | `results[].manufacturer` | string |  |
 | `results[].has_footprint` | boolean |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (20), total_results and total_pages. |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
@@ -378,7 +380,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — SnapEDA plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — SnapEDA plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -394,7 +396,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/snapeda/product` **200**, `/v2/snapeda/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/snapeda/product` **200**, `/v2/snapeda/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper) for plans.
 
 ### What data does the SnapEDA API return?
 
@@ -441,20 +443,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=snapeda-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=snapeda-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=snapeda-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>SnapEDA is a trademark of its respective owner. This repository is not affiliated with or endorsed by SnapEDA. Examples are released under the MIT license.</sub>
